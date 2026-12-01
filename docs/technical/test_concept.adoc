@@ -15,9 +15,8 @@ und wie Tests in den Entwicklungsprozess integriert sind._
 _Beschreibe in wenigen Sätzen den grundsätzlichen Ansatz zur Qualitätssicherung im Projekt.
 Warum wurden diese Testarten gewählt? Welchen Stellenwert hat Testing im Team?_
 
-[Hier die übergeordnete Teststrategie beschreiben, z. B.:
-„Wir setzen auf eine Teststrategie mit einem starken Fokus auf Unit-Tests,
-ergänzt durch Integrationstests für kritische Schnittstellen und manuelle Tests für die wichtigsten Nutzerinteraktionen."]
+Wir setzen auf eine Teststrategie mit einem starken Fokus auf Unit-Tests,
+ergänzt durch Integrationstests für kritische Schnittstellen und manuelle Tests für die wichtigsten Nutzerinteraktionen.
 
 == Testarten
 
@@ -107,13 +106,13 @@ Hier werden alle Tests aufgeführt, die nicht automatisiert werden können.
 | Überprüfung von Usability, visueller Korrektheit und explorativem Testen
 
 | Umfang
-| [z. B. UI-Design, Responsivität, neue Features vor dem Sprint Review]
+| UI-Design, Funkionaltät von Buttons, korrekte Fehlermeldungen
 
 | Vorgehen
-| [z. B. Exploratives Testen durch Teammitglied, das das Feature nicht implementiert hat]
+| PO testet klickt sich bei dem PR Review bei den Implementierten Features durch
 
 | Dokumentation
-| [z. B. Testergebnisse als Kommentar in GitIssue]
+| Testergebnisse als Kommentar in GitIssue
 |===
 
 == Nicht getestet
@@ -223,13 +222,13 @@ Folgende Testkriterien sind Teil unserer Definition of Done:
 | Aspekt | Beschreibung
 
 | Wo werden Bugs erfasst?
-| [z. B. Als Issue mit Label "Bug" in GitHub Issues]
+| Jeder Bug, der nicht so gefixt werden kann, bekommt ein eigenes Issue.
 
 | Priorisierung
-| [z. B. kritische Bugs werden sofort im laufenden Sprint behoben; andere ins Backlog]
+| kritische Bugs werden sofort im laufenden Sprint behoben; andere ins Backlog
 
 | Reproduzierbarkeit
-| [z. B. Jeder Bug-Report enthält Schritte zur Reproduktion, erwartetes und tatsächliches Verhalten]
+| Jeder Bug-Report enthält eine Schritt für Schritt Anleitung zur Reproduktion
 |===
 
 _Dieses Testkonzept wird bei Bedarf aktualisiert — insbesondere wenn neue Testarten eingeführt,
