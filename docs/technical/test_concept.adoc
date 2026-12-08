@@ -137,32 +137,6 @@ Es ist genauso wichtig zu dokumentieren, was bewusst NICHT getestet wird — und
 | https://www.jacoco.org/
 |===
 
-== Testabdeckung
-
-_Definiert die angestrebten Mindestwerte für die Testabdeckung._
-
-[cols="1,1,2", options="header"]
-|===
-| Schicht | Zielwert | Bemerkung
-
-| Service-Schicht
-| [z. B. ≥ 80 %]
-| Geschäftslogik hat höchste Priorität
-
-| Persistenz-Schicht
-| [z. B. ≥ 60 %]
-| Grundlegende CRUD-Operationen abgedeckt
-
-| Controller / API
-| [z. B. ≥ 70 %]
-| Wichtigste Endpunkte per Integrationstest abgedeckt
-
-| Frontend-Komponenten
-| [z. B. ≥ 50 %]
-| Fokus auf wiederverwendbare Kernkomponenten
-|===
-
-NOTE: Abdeckung ist kein Selbstzweck. 80 % sinnlose Tests sind schlechter als 60 % gut durchdachte Tests. Qualität der Tests ist wichtiger als der Prozentwert.
 
 == Integration in den Entwicklungsprozess
 
@@ -187,8 +161,7 @@ Tests werden automatisch bei jedem Push im Repository ausgeführt. Je nach Testa
 Folgende Testkriterien sind Teil unserer Definition of Done:
 
 * [ ] Alle bestehenden Tests sind grün
-* [ ] Neue Funktionalität ist durch Unit-Tests abgedeckt
-* [ ] Die Mindest-Testabdeckung wird nicht unterschritten
+* [ ] Neue Funktionalität ist zu 50% durch Unit-Tests abgedeckt
 * [ ] Manuelle Tests für neue Features wurden durchgeführt
 * [ ] Keine bekannten kritischen Fehler sind offen
 
