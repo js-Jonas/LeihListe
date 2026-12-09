@@ -1,3 +1,7 @@
+import sys
+from pathlib import Path
+
+sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 from fastapi import APIRouter, Depends, HTTPException
 from sqlmodel import Session, select
 from models import Item, ItemBase, Borrowing
