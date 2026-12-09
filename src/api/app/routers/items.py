@@ -105,10 +105,12 @@ def delete_item(item_id: int, session: Session = Depends(get_session)) -> dict:
 
     if not item:
         raise HTTPException(status_code=404, detail="Item not found")
-
-    session.delete(item)
-    session.commit()
-    return {"message": "Item deleted successfully"}
+    elif item.isBorrowed:
+        print("Das Item kann nicht gelöscht werden, da es aktuell ausgeliehen ist.")
+    else:
+        session.delete(item)
+        session.commit()
+        return {"message": "Item deleted successfully"}
 
 
 @router.put("/borrow/{item_id}")#, response_model=Item)
