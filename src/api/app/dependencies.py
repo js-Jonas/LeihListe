@@ -3,11 +3,17 @@ from sqlmodel import Session, func, select
 from models import Item, Customer, Borrowing
 from database import engine
 from sqlalchemy import text
+from fastapi import Depends
+from services.borrowing_service import BorrowingService
 
 def get_session():
     """Returns a new database session as a dependency."""
     with Session(engine) as session:
         yield session
+
+def get_borrowing_service(session: Session = Depends(get_session)) -> BorrowingService:
+    """Returns a BorrowingService that uses the session of the current request."""
+    return BorrowingService(session)
 
 def write_starting_data(session: Session):
     """Writes dummy data to the database, if there is no data yet."""
