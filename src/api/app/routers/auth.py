@@ -1,11 +1,10 @@
 from fastapi import APIRouter, Depends, HTTPException
 from pydantic import BaseModel
-from sqlmodel import Session, select
-from models import Customer 
-from dependencies import get_session
-from datetime import date, timedelta
-
-
+from dependencies import get_auth_service
+from services.auth_service import(
+    AuthService,
+    InvalidCredentialsError
+)
 
 router = APIRouter(
     prefix="/api/auth",
@@ -21,24 +20,14 @@ class LoginRequest(BaseModel):
 @router.post("/login")
 def login(
     data: LoginRequest,
-    session: Session = Depends(get_session)
+    auth_service: AuthService = Depends(get_auth_service)
 ):
-    customer = session.exec(
-        select(Customer).where(Customer.email == data.email)
-    ).first()
+    try:
+        customer = auth_service.login(data.email, data.password)
 
-    if not customer:
-        raise HTTPException(
-            status_code=401,
-            detail="E-Mail oder Passwort falsch"
-        )
-
-    if customer.password != data.password:
-        raise HTTPException(
-            status_code=401,
-            detail="E-Mail oder Passwort falsch"
-        )
-
+    except InvalidCredentialsError:
+        raise HTTPException(status_code=401, detail="E-Mail oder Passwort falsch") 
+        
     return {
         "message": "Login erfolgreich",
         "customer_id": customer.customer_id,
