@@ -17,7 +17,7 @@ class AuthService:
         if not customer: 
             raise InvalidCredentialsError()
         
-        if not verify_password(password, customer.password):
+        if not verify_password(password, customer.password_hash):
             raise InvalidCredentialsError()
 
         return customer
