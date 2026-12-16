@@ -3,11 +3,18 @@ from sqlmodel import Session, func, select
 from models import Item, Customer, Borrowing
 from database import engine
 from sqlalchemy import text
+from fastapi import Depends
+from services.auth_service import AuthService
+from security import hash_password
 
 def get_session():
     """Returns a new database session as a dependency."""
     with Session(engine) as session:
         yield session
+
+def get_auth_service(session: Session = Depends(get_session)) -> AuthService:
+    """Returns the authService that uses the current session as a dependency"""
+    return AuthService(session)
 
 def write_starting_data(session: Session):
     """Writes dummy data to the database, if there is no data yet."""
@@ -61,6 +68,14 @@ def write_starting_data(session: Session):
                     borrowing.return_date = date.today()
                 session.add(borrowing)
 
+        test_email = "test@leihliste.de"
+        customer = session.exec(
+            select(Customer).where(Customer.email == test_email)
+        ).first()
+
+        if not customer:
+            session.add(Customer(customer_name="Testkunde",email=test_email,
+            password_hash=hash_password("test123")))
         session.flush()
 
         #This is necessary so POST-Requests work, since we set the ids manually
