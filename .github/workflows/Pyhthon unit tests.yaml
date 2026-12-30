@@ -33,6 +33,13 @@ jobs:
           python -m pip install --upgrade pip
           python -m pip install -r requirements.txt pytest
 
+      - name: Create .env for the API
+        working-directory: ./src/api
+        run: |
+          echo "DB_USER=user" > .env
+          echo "DB_PASS=passwd" >> .env
+          echo "DB_ADDR=localhost" >> .env
+
       - name: Run pytest
         working-directory: ./src/api
         run: python -m pytest
