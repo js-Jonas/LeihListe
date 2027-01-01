@@ -1,3 +1,4 @@
+import os
 from datetime import date, timedelta
 from sqlmodel import Session, func, select
 from models import Item, Customer, Borrowing
@@ -6,7 +7,7 @@ from sqlalchemy import text
 from fastapi import Depends
 from services.auth_service import AuthService
 from security import hash_password
-import os 
+
 
 def get_session():
     """Returns a new database session as a dependency."""
@@ -70,11 +71,11 @@ def write_starting_data(session: Session):
                 session.add(borrowing)
 
         test_password = os.getenv("TEST_CUSTOMER_PASSWORD")
-        if(test_password):
+        if test_password:
             test_email = "test@leihliste.de"
             customer = session.exec(
             select(Customer).where(Customer.email == test_email)
-        ).first()
+            ).first()
 
             if not customer:
                 session.add(Customer(customer_name="Testkunde",email=test_email,
