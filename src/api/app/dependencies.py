@@ -6,6 +6,7 @@ from sqlalchemy import text
 from fastapi import Depends
 from services.auth_service import AuthService
 from security import hash_password
+import os 
 
 def get_session():
     """Returns a new database session as a dependency."""
@@ -68,14 +69,16 @@ def write_starting_data(session: Session):
                     borrowing.return_date = date.today()
                 session.add(borrowing)
 
-        test_email = "test@leihliste.de"
-        customer = session.exec(
+        test_password = os.getenv("TEST_CUSTOMER_PASSWORD")
+        if(test_password):
+            test_email = "test@leihliste.de"
+            customer = session.exec(
             select(Customer).where(Customer.email == test_email)
         ).first()
 
-        if not customer:
-            session.add(Customer(customer_name="Testkunde",email=test_email,
-            password_hash=hash_password("test123")))
+            if not customer:
+                session.add(Customer(customer_name="Testkunde",email=test_email,
+                password_hash=hash_password(test_password)))
         session.flush()
 
         #This is necessary so POST-Requests work, since we set the ids manually
