@@ -120,9 +120,9 @@ Es ist genauso wichtig zu dokumentieren, was bewusst NICHT getestet wird — und
 | Unit- und Integrationstests (Backend)
 | https://junit.org/junit5/
 
-| [z. B. Mockito]
+| MagicMock
 | Mocking von Abhängigkeiten in Unit-Tests
-| https://site.mockito.org/
+| https://docs.python.org/3/library/unittest.mock.html
 
 | [z. B. Testcontainers]
 | Datenbankintegrationstests mit echtem Container
@@ -179,6 +179,41 @@ Folgende Testkriterien sind Teil unserer Definition of Done:
 
 | Reproduzierbarkeit
 | Jeder Bug-Report enthält eine Schritt für Schritt Anleitung zur Reproduktion
+|===
+
+== Risiken
+
+[cols="2,2,1,1,1,5", options="header"]
+|===
+| Risiko | Betroffene | Wahrscheinlichkeit | Auswirkung | Risikostufe | Begründung und Annahmen
+
+| Eine Person erhält die falsche Rolle
+| Alle Studierenden und Verleiher
+| mittel
+| hoch
+| hoch
+| Studierende könnten Gegenstände und Daten anderer entfernen, Verleiher könnten ihr Inventar nicht mehr verwalten. Betroffen wären alle Nutzergruppen, Verlust und Vertrauensverlust treffen das ganze Angebot. Rollen sind neu und noch nicht erprobt. Angenommen wird, dass die Rolle bei der Registrierung festgelegt wird und das System sie bei jeder Aktion prüft. Das ist nicht belegt.
+
+| Der Status eines Gegenstands stimmt nicht mit den Ausleihen überein
+| Studierende, die ausleihen wollen, und Verleiher
+| mittel
+| mittel
+| mittel
+| Zwei Studierende glauben, denselben Gegenstand ausgeliehen zu haben, oder ein zurückgegebener Gegenstand bleibt gesperrt. Betroffen sind einzelne Gegenstände und die Studierenden, die sie wollen. Der Verleiher muss den Fehler von Hand korrigieren. Das Ausleihen ist die häufigste Funktion, deshalb ist das Auftreten nicht selten. Es entsteht kein Datenverlust.
+
+| Ein Gegenstand wird gelöscht, obwohl er verliehen ist oder Ausleihen hat
+| Studierende mit aktiver Ausleihe und der Verleiher
+| niedrig
+| mittel
+| niedrig
+| Betroffen ist, wer den Gegenstand gerade hat, die Ausleihe wäre nicht mehr nachvollziehbar und der Verleiher wüsste nicht, wer ihn hat. Das Löschen durch den Verleiher kommt selten vor. Angenommen wird, dass das System das Löschen bei bestehender Ausleihe verhindert oder warnt. Das ist nicht belegt.
+
+| Gegenstände können bearbeitet werden, obwohl sie verliehen sind
+| Hochschulverwaltung, Ausleiher
+| Mittel
+| Mittel
+| Mittel
+| Das Bearbeiten von Gegenständen ist eine relativ häufig gentuzte Funktion. Wenn der Zustand eines Gegensstandes nicht mit dem von dem Anfang der Ausleihe übereinstimmt, wird fälschlicherweise der Ausleiher verantwortlich gemacht.
 |===
 
 _Dieses Testkonzept wird bei Bedarf aktualisiert — insbesondere wenn neue Testarten eingeführt,
