@@ -1,5 +1,5 @@
 = Softwaredesign: {project-name}
-Gabriel Wulkow <s87063@htw-dresden.de>; Pascal John <s87929@htw-dresden.de>; Eric Hübel <s86462@htw-dresden.de>; Franz Borrmann<s89416@htw-dresden.de>; Kevin Le Nguyen<s88877@htw-dresden.de>; Jonas Schletze<s88957@htw-dresden.de>; Marius Thomas Hoffmann<s86306@htw-dresden.de>
+Franz Borrmann<s89416@htw-dresden.de>; Moritz Kretschmer<s88992@htw-dresden.de>; Jonas Schletze<s88957@htw-dresden.de>
 {localdatetime}
 include::../_includes/default-attributes.inc.adoc[]
 // Platzhalter für weitere Dokumenten-Attribute
@@ -366,7 +366,7 @@ item ||--o{ borrowing : "bezieht sich auf"
 | item_id | Fremdschlüssel, ID des ausgeliehenen Gegenstands
 | borrowing_date | Beginn der Ausleihe
 | return_date | Datum der Rückgabe des Gegenstandes, wenn null ist die Ausleihe noch offen
-| due_date | Rückgabefrist der Ausleihe, wenn Frist gerissen wird das markiert 
+| due_date | Rückgabefrist der Ausleihe, wenn Frist gerissen wird das markiert
 
 |===
 
