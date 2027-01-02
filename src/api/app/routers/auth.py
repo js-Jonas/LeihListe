@@ -1,5 +1,5 @@
 from fastapi import APIRouter, Depends, HTTPException
-from pydantic import BaseModel, EmailStr
+from pydantic import BaseModel, EmailStr, Field
 from dependencies import get_auth_service
 from services.auth_service import(
     AuthService,
@@ -15,8 +15,8 @@ router = APIRouter(
 
 class UserRegisterRequest(BaseModel):
     email: EmailStr
-    password: str
-    customer_name: str
+    password: str = Field(min_length=8)
+    customer_name: str = Field(min_length=1)
 
 class RegisterResponse(BaseModel):
     message : str
