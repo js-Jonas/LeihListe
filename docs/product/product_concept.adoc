@@ -116,8 +116,8 @@ erklärt, warum bestimmte Entscheidungen getroffen wurden.
 | einfache Bedienung, hoher Informationsgehalt.
 | Hoch
 
-| Anbieter des Ausleihservice“
-| inventarisiert Gegenstände, pflegt Inventar, Betreiber von Ausleihservice
+| Hochschulverwaltung
+| inventarisiert Gegenstände, pflegt Inventar, Anbieter des Ausleihservice
 | Hoher Informationsgehalt, hohe Verwaltungsfreiheit
 | Hoch
 
