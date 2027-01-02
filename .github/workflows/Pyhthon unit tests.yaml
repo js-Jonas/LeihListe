@@ -6,9 +6,9 @@ on:
       - 'src/api/**'
       - '.github/workflows/**'
   push:
-    branches:
-      - main
-      - dev
+    branches-ignore:
+      - 'docs'
+      - 'docs/**'
     paths:
       - 'src/api/**'
       - '.github/workflows/**'
