@@ -21,9 +21,8 @@
                 :loading="loading">
                 Login
             </v-btn>
-            <!-- TODO Registieren existiert noch nicht -->
             <v-btn block color="primary" variant="outlined" class="mt-3" to="/register">
-                Registieren
+                Registrieren
             </v-btn>
         </v-col>
     </v-row>

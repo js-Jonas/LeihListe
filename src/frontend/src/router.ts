@@ -5,6 +5,7 @@ import Settings from './views/Settings.vue'
 import BorrowingOverview from './views/BorrowingOverview.vue'
 import { APP_TITLE } from "./config.ts";
 import LoginView from './views/LoginView.vue';
+import RegisterView from './views/RegisterView.vue';
 
 const routes = [
   {
@@ -30,6 +31,12 @@ const routes = [
     name:'Login',
     meta: { title: APP_TITLE + " - Login"},
     component: LoginView
+  },
+  {
+    path:'/register',
+    name:'Register',
+    meta: { title: APP_TITLE + " - Registrierung"},
+    component: RegisterView
   }
 ]
 
