@@ -19,9 +19,21 @@ Technische Implementierungsdetails gehören nicht hierher!
 |===
 | Begriff / Abkürzung | Definition | Synonyme / Abgrenzungen
 
+| Administrator 
+| Der Verleiher. In diesem System gibt es genau einen Verleiher, daher sind beide Begriffe gleichbedeutend. 
+| Admin, siehe Verleiher 
+
+| Ausleihe 
+| Die zeitweise Überlassung eines Gegenstandes an einen Ausleiher. Zu jeder Ausleihe ist festgehalten, wer den Gegenstand ausgeliehen hat. 
+| Leihvorgang; abzugrenzen von Reservierung 
+
 | Ausleiher
-| Eine Person, die Gegenstände von einem Verleiher zeitweise ausleiht.
-| Nutzer, Entleiher
+| Eine Person, die sich selbst registriert und Gegenstände zeitweise ausleiht. Sie sieht ihre eigenen Ausleihen und gibt Gegenstände selbst zurück. 
+| Entleiher; abzugrenzen von Verleiher
+
+| Betreiber
+| Die Person, die das System bereitstellt und technisch am Laufen hält. Sie ist keine Rolle innerhalb des Systems.
+| abzugrenzen von "Administrator"
 
 | CRUD
 | CRUD umfasst die vier grundlegenden Operationen: Create, Datensatz anlegen; Read, Datensatz lesen; Update, Datensatz aktualisieren; und Delete, Datensatz löschen.
@@ -48,8 +60,8 @@ Technische Implementierungsdetails gehören nicht hierher!
 | Erinnerung, Verzugsmeldung
 
 | Nutzer
-| Eine Person, die das System aktiv verwendet. Nutzer müssen registriert und eingeloggt sein, um Ausleihen tätigen zu können.
-| Anwender, Benutzer; abzugrenzen von "Administrator"
+| Eine Person, die das System aktiv verwendet. Ein Nutzer ist entweder Ausleiher oder Verleiher. 
+| Anwender, Benutzer
 
 | Standort
 | Ein Ort an dem Gegenstände gelagert bzw. vom Ausleiher abgeholt werden.
@@ -64,8 +76,8 @@ Technische Implementierungsdetails gehören nicht hierher!
 | Fristverlängerung
 
 | Verleiher
-| Eine Person/Unternehmen, das Gegenstände zur Ausleihe zeitweise an Ausleiher zur Verfügung stellen.
-| Anbieter, Bereitsteller
+| Der Nutzer, der das Inventar verwaltet, also Gegenstände anlegt, bearbeitet und löscht. 
+| Administrator, Anbieter, Bereitsteller
 
 // | [Begriff]
 // | [Präzise, fachliche Definition in 1–3 Sätzen]
@@ -84,7 +96,7 @@ Es beschreibt die Realität des Problemraums, nicht die Datenbankstruktur._
 [plantuml, domain-model, svg]
 ....
 @startuml
-' Beispiel — bitte durch das echte Domänenmodell ersetzen
+
 
 class Nutzer {
   name: String
@@ -170,6 +182,8 @@ Ausleihe "0..1" --> "0..1" Mangel : verursacht
 
 @enduml
 ....
+NOTE: Reservierung, Mangel, Produkttyp und Leihbedingung sind fachlich vorgesehen, aber noch nicht umgesetzt.
+
 
 NOTE: Das Domänenmodell wird im Laufe des Projekts weiterentwickelt.
 Änderungen sollten immer gemeinsam im Team besprochen und hier nachgepflegt werden.
@@ -212,8 +226,6 @@ Kurze Erläuterung zu den im Modell enthaltenen Entitäten.
 | Leihbedingung
 | Steuernde Assoziationsklasse, welche regelt, welche Ausleiher-Rollen für welche Objekt-Kategorien bestimmte Fristen oder Kautionen besitzen.
 
-| [Weitere Entität]
-| [Beschreibung]
 |===
 
 === Beschreibung der Beziehungen
@@ -232,7 +244,7 @@ Beschreibung der wichtigsten Beziehungen zwischen den Entitäten, sofern diese b
 | Ausleihe
 | Gegenstand
 | * zu 1
-| Jedee Ausleihe betrifft exakt einen physischen Gegenstand. Ein Gegenstand kann im Laufe der Zeit jedoch in mehreren (historischen) Ausleihen stecken.
+| Jede Ausleihe betrifft exakt einen physischen Gegenstand. Ein Gegenstand kann im Laufe der Zeit jedoch in mehreren (historischen) Ausleihen stecken.
 
 | Ausleiher
 | Reservierung
@@ -243,11 +255,6 @@ Beschreibung der wichtigsten Beziehungen zwischen den Entitäten, sofern diese b
 | Gegenstand
 | * zu 1
 | Eine Reservierung blockiert ein bestimmten Gegenstand im Inventar. 
-
-| Kategorie
-| Kategorie
-| 0..1 zu 0..*
-| Erlaubt eine unbegrenzt tiefe, hierarchische Verschachtelung von Kategorien (z. B. "Hauptkategorie: Medientechnik -> Unterkategorie: Kameras").
 
 | Gegenstand
 | Produkttyp
@@ -289,10 +296,6 @@ Beschreibung der wichtigsten Beziehungen zwischen den Entitäten, sofern diese b
 | 1 zu 0..*
 | Der Verleiher dokumentiert Schäden und Defekte, die bei Rückgaben oder internen Wartungen auffallen.
 
-| [Entität]
-| [Entität]
-| [z. B. 0..* zu 1]
-| [Beschreibung der Beziehung in natürlicher Sprache]
 |===
 
 _Dieses Dokument wird kontinuierlich gepflegt. Änderungen an Fachbegriffen oder Beziehungen

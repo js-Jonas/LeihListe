@@ -116,12 +116,12 @@ erklärt, warum bestimmte Entscheidungen getroffen wurden.
 | einfache Bedienung, hoher Informationsgehalt.
 | Hoch
 
-| Hochschulverwaltung
+| Anbieter des Ausleihservice“
 | inventarisiert Gegenstände, pflegt Inventar, Betreiber von Ausleihservice
 | Hoher Informationsgehalt, hohe Verwaltungsfreiheit
 | Hoch
 
-| Administrator
+| Betreiber
 | kümmert sich um Bereitstellung und Administration der Software
 | unkomplizierte Bereitstellung, gute Dokumentation, geringe Fehleranfälligkeit
 | Mittel
