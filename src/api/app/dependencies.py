@@ -5,6 +5,7 @@ from models import Item, Customer, Borrowing
 from database import engine
 from sqlalchemy import text
 from fastapi import Depends
+from services.borrowing_service import BorrowingService
 from services.auth_service import AuthService
 from security import hash_password
 
@@ -14,6 +15,10 @@ def get_session():
     with Session(engine) as session:
         yield session
 
+def get_borrowing_service(session: Session = Depends(get_session)) -> BorrowingService:
+    """Returns a BorrowingService that uses the session of the current request."""
+    return BorrowingService(session)
+    
 def get_auth_service(session: Session = Depends(get_session)) -> AuthService:
     """Returns the authService that uses the current session as a dependency"""
     return AuthService(session)

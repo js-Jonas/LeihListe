@@ -1,8 +1,13 @@
 from fastapi import APIRouter, Depends, HTTPException
 from sqlmodel import Session, select
-from models import Item, ItemBase, Borrowing
-from dependencies import get_session
-from datetime import date, timedelta
+from models import Item, ItemBase
+from dependencies import get_session, get_borrowing_service
+from services.borrowing_service import (
+    BorrowingService,
+    ItemAlreadyBorrowedError,
+    ItemNotBorrowedError,
+    ItemNotFoundError,
+)
 
 router = APIRouter(
     prefix="/api/items",
@@ -108,62 +113,34 @@ def delete_item(item_id: int, session: Session = Depends(get_session)) -> dict:
 
 
 @router.put("/borrow/{item_id}")#, response_model=Item)
-def borrow_item(item_id: int, session: Session = Depends(get_session)) -> Item:
+def borrow_item(item_id: int, services: BorrowingService = Depends(get_borrowing_service))-> Item:
     """
     Marks an item as borrowed.
     
-    Args: item_id (int): The id of the item to borrow, as a path parameter.
-        session (Session): Database session, provided as a dependency.
+    Args: 
+    item_id (int): The id of the item to borrow, as a path parameter.
+    services (BorrowingService): Service for borrowing items, provided as a dependency.
 
     Returns: item (Item): The borrowed item.
 
     Raises: HTTPException (404): If the item with the specified id is not found in the database.
         HTTPException (400): If the item is already borrowed.
     """
-    item = session.get(Item, item_id)
-
-    if not item:
+    try: 
+        return services.borrow_item(item_id)
+    except ItemNotFoundError:
         raise HTTPException(status_code=404, detail="Item not found")
-
-    if item.isBorrowed:
+    except ItemAlreadyBorrowedError:
         raise HTTPException(status_code=400, detail="Item is already borrowed")
-
-    item.isBorrowed = True
-    new_borrowing = Borrowing(
-        item_id = item.id,
-        borrowing_date = date.today(),
-        due_date = date.today() + timedelta(days=7),
-        return_date = None
-    )
-    session.add(new_borrowing)
-
-    session.commit()
-    session.refresh(item)
-    return item
 
 
 # issue 63 - return single item
 @router.put("/return/{item_id}")#, response_model=Item)
-def return_item(item_id: int, session: Session = Depends(get_session)) -> Item:
+def return_item(item_id: int, services: BorrowingService = Depends(get_borrowing_service))-> Item:
     """Marks an item as returned."""
-    item = session.get(Item, item_id)
-
-    if not item:
+    try: 
+        return services.return_item(item_id)
+    except ItemNotFoundError:
         raise HTTPException(status_code=404, detail="Item not found")
-
-    if (item.isBorrowed) is False:
+    except ItemNotBorrowedError:
         raise HTTPException(status_code=400, detail="Item is already returned")
-
-    item.isBorrowed = False
-
-    borrowing = session.exec(select(Borrowing).where(Borrowing.item_id==item.id, Borrowing.return_date.is_(None))).all()[0]
-    borrowing.return_date = date.today()
-
-    session.add(borrowing)
-    session.commit()
-    session.refresh(item)
-    session.refresh(borrowing)
-
-    print(borrowing)
-
-    return item
