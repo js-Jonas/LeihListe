@@ -1,9 +1,10 @@
 from fastapi import APIRouter, Depends, HTTPException
-from pydantic import BaseModel
+from pydantic import BaseModel, EmailStr
 from dependencies import get_auth_service
 from services.auth_service import(
     AuthService,
-    InvalidCredentialsError
+    InvalidCredentialsError,
+    EmailAlreadyRegisteredError
 )
 
 router = APIRouter(
@@ -13,38 +14,40 @@ router = APIRouter(
 
 
 class UserRegisterRequest(BaseModel):
-    email: str
+    email: EmailStr
     password: str
     customer_name: str
+
+class RegisterResponse(BaseModel):
+    message : str
+    customer_id: int
+    customer_name: str
+    email: str
 
 
 class LoginRequest(BaseModel):
     email: str 
     password: str
 
-#TODO: Responsemodell verwenden, da passwort noch mit übergeben wird, überprüfen, dass email richtig übergeben wird. 
 @router.post("/register")
 def create_user_via_register(
     data: UserRegisterRequest,
-    session: Session = Depends(get_session)
-) -> Customer:
+    auth_service: AuthService = Depends(get_auth_service)
+) -> RegisterResponse:
+
+    try:
+        customer = auth_service.register(data.email, data.password, data.customer_name)
+
+    except EmailAlreadyRegisteredError: 
+        raise HTTPException(status_code=400, detail="E-Mail ist bereits registriert")
+
+    return RegisterResponse(
+        message="Registrierung erfolgreich",
+        customer_id=customer.customer_id,
+        customer_name=customer.customer_name,
+        email=customer.email,
+    )
     
-    customer = session.exec(
-        select(Customer).where(Customer.email == data.email)
-    ).first()
-
-    if customer:
-        raise HTTPException(
-        status_code=400,
-        detail="E-Mail ist bereits registriert"
-        )
-
-    db_customer = Customer.model_validate(data)
-    session.add(db_customer)    
-    session.commit()
-    session.refresh(db_customer)
-    return db_customer
-
 @router.post("/login")
 def login(
     data: LoginRequest,
